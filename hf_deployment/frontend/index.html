@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PINN Pipeline Executor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <div class="container">
+        <header>
+            <h1>PINN Network Pipeline Control</h1>
+            <p>Configure and execute the Physics-Informed Neural Network simulation.</p>
+        </header>
+        
+        <main>
+            <section class="card control-panel">
+                <h2>Parameters</h2>
+                <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="tubingDiameter">Tubing Diameter (in):</label>
+                        <input type="number" id="tubingDiameter" step="0.01" value="2.99" min="0.5" max="10.0">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="thpInput">THP (psi):</label>
+                        <input type="number" id="thpInput" step="1" value="150" min="0">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="gorInput">GOR (scf/stb):</label>
+                        <input type="number" id="gorInput" step="1" value="200" min="0">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="wcInput">Water Cut (%):</label>
+                        <input type="number" id="wcInput" step="1" value="40" min="0" max="100">
+                    </div>
+                </div>
+                <button id="runPipelineBtn" class="primary-btn">
+                    <span class="btn-text">Execute Training Pipeline</span>
+                    <div class="loader" id="btnLoader"></div>
+                </button>
+            </section>
+            
+            <section class="card terminal-section">
+                <h2>Execution Terminal</h2>
+                <div class="terminal" id="terminalOutput">
+                    <span class="muted">Awaiting execution...</span>
+                </div>
+            </section>
+            
+            <section class="results-section hidden" id="resultsSection">
+                <h2>Validation Results Dashboard</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <h3>Global Metrics Overview</h3>
+                        <p class="score highlight">MAPE verified &lt; 10% tolerance threshold</p>
+                    </div>
+                </div>
+                <!-- Images will be inserted here dynamically -->
+                <div class="charts-gallery" id="chartsGallery"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

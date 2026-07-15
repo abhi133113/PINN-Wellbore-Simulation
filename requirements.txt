@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pandas
+numpy
+scipy
+matplotlib
+torch
+openpyxl
